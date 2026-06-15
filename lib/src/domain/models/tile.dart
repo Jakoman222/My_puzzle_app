@@ -15,11 +15,11 @@ class Tile extends Equatable {
   Tile move(Position newPosition) {
     return Tile(
       value: value,
-      position: position,
       correctPosition: correctPosition,
+      position: newPosition,
     );
   }
 
   @override
-  List<Object?> get props => [position];
+  List<Object?> get props => [position, correctPosition, value];
 }

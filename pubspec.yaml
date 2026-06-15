@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
 
   # Packages:
-  equatable: ^2.0.8
+  equatable: ^2.0.8 # Permite comparar objetos por contenido.
   provider: ^6.1.5+1
   cupertino_icons: ^1.0.9
 
