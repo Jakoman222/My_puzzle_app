@@ -13,6 +13,8 @@ class GameController extends ChangeNotifier {
     status: GameStatus.created,
   );
 
+  StreamController<void> _StreamController = StreamController.broadcast();
+
   final ValueNotifier<int> time = ValueNotifier(0);
   Timer? _timer;
 
@@ -26,14 +28,14 @@ class GameController extends ChangeNotifier {
     if (canMove) {
       _state = state.copyWith(
         puzzle: puzzle.move(tile), //*
-        moves: state.moves+1
+        moves: state.moves + 1,
       );
       notifyListeners();
     }
   }
 
   void shuffle() {
-    if (_timer!=null) {
+    if (_timer != null) {
       time.value = 0;
       _timer!.cancel();
     }
@@ -42,7 +44,7 @@ class GameController extends ChangeNotifier {
       puzzle: puzzle.shuffle(), //*
       status: GameStatus.playing,
       moves: 0,
-      solved: false
+      solved: false, //
     );
     notifyListeners(); // to update the list
     _timer = Timer.periodic(Duration(seconds: 1), (_) {
@@ -52,6 +54,7 @@ class GameController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _StreamController.close();
     _timer?.cancel();
     super.dispose();
   }
