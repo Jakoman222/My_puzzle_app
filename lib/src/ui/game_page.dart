@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:puzzle_app/src/ui/pages/game/controller/game_controller.dart';
+import 'package:puzzle_app/src/ui/pages/game/widgets/buttons.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/puzzle_interactor.dart';
 
 class GamePage extends StatelessWidget {
@@ -19,6 +20,8 @@ class GamePage extends StatelessWidget {
                 padding: const EdgeInsets.all(20.0),
                 child: AspectRatio(aspectRatio: 1, child: PuzzleInteractor()),
               ),
+
+              GameButtons(),
             ],
           ),
         ),

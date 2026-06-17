@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:puzzle_app/src/ui/pages/game/controller/game_controller.dart';
+import 'package:puzzle_app/src/ui/pages/game/controller/game_state.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/puzzle_tile.dart';
 
 class PuzzleInteractor extends StatelessWidget {
@@ -17,6 +18,7 @@ class PuzzleInteractor extends StatelessWidget {
           final tileSize = constraints.maxWidth / state.crossAxisCount;
 
           return AbsorbPointer(
+            absorbing: state.status != GameStatus.playing,
             child: Stack(
               children: state.puzzle.tiles
                   .map(

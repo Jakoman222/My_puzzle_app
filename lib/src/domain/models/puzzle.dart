@@ -1,6 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:puzzle_app/src/domain/models/position.dart';
 import 'package:puzzle_app/src/domain/models/tile.dart';
+import 'dart:math' as math;
 
 class Puzzle extends Equatable {
   final List<Tile>
@@ -109,6 +110,40 @@ class Puzzle extends Equatable {
     }
 
     return Puzzle._(tiles: tiles, emptyPosition: emptyPosition);
+  }
+
+  Puzzle shuffle() {
+    tiles.shuffle(); // Randomly reorders the element of a list in place
+
+    final values = List.generate(
+      tiles.length,
+      (index) => index + 1,
+    ); // index + 1 ya que el array se genera desde 1
+    values.add(0);
+    values.shuffle();
+
+    int x = 1, y = 1;
+    late Position emptyPosition;
+    final copy = [...tiles];
+    final int crossAxisCount = math.sqrt(values.length).toInt();
+    for (int i = 0; i < values.length; i++) {
+      final value = values[i];
+      final position = Position(x: x, y: y);
+      if (value == 0) {
+        emptyPosition = position;
+      } else {
+        copy[value - 1] = copy[value - 1].move(position);
+      }
+
+      if ((i + 1) % crossAxisCount == 0) {
+        y++;
+        x = 1;
+      } else {
+        x++;
+      }
+    }
+
+    return Puzzle._(tiles: copy, emptyPosition: emptyPosition);
   }
 
   @override
