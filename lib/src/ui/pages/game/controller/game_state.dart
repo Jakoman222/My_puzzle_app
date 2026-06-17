@@ -1,34 +1,40 @@
 import 'package:equatable/equatable.dart';
 import 'package:puzzle_app/src/domain/models/puzzle.dart';
 
+enum GameStatus { created, playing, solved }
+
 class GameState extends Equatable {
-  final int crossAxisCount;
+  final int crossAxisCount; // dimensiones de la grilla
   final Puzzle puzzle;
   final bool solved;
   final int moves;
+  final GameStatus status;
 
   const GameState({
     required this.crossAxisCount,
     required this.puzzle,
     required this.solved,
     required this.moves,
+    required this.status,
   });
 
-  GameState copyWidth({
+  GameState copyWith({
     int? crossAxisCount, // ? para parametros opcionales
     int? moves, // Va su valor o Null
     Puzzle? puzzle,
     bool? solved,
+    GameStatus? status,
   }) {
     return GameState(
       moves: moves ?? this.moves,
       crossAxisCount: crossAxisCount ?? this.crossAxisCount,
       puzzle: puzzle ?? this.puzzle,
       solved: solved ?? this.solved,
+      status: status ?? this.status,
     );
   }
 
-  // ?? operator is called: 
+  // ?? operator is called:
   // Null Coalescaling Operator
   // Operador de valor por defecto
   // -----------------------------
@@ -39,5 +45,5 @@ class GameState extends Equatable {
   //   usa 0
 
   @override
-  List<Object?> get props => [moves, crossAxisCount, puzzle, solved];
+  List<Object?> get props => [moves, crossAxisCount, puzzle, solved, status];
 }

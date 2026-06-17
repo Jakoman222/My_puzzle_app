@@ -10,6 +10,82 @@ class Puzzle extends Equatable {
   // ._ es un constructor privado
   const Puzzle._({required this.tiles, required this.emptyPosition});
 
+  bool canMove(Position tilePosition) {
+    if (tilePosition.x == emptyPosition.x ||
+        tilePosition.y == emptyPosition.y) {
+      return true;
+    }
+    return false;
+  }
+
+  Puzzle move(Tile tile) {
+    final copy = [...tiles];
+
+    // Izquierda o derecha
+    if (tile.position.y == emptyPosition.y) {
+      final row = tiles.where(
+        (element) => element.position.y == emptyPosition.y,
+      );
+
+      // derercha
+      if (tile.position.x < emptyPosition.x) {
+        for (final element in row) {
+          if (element.position.x < tile.position.x ||
+              element.position.x > emptyPosition.x) {
+            continue;
+          }
+
+          copy[element.value - 1] = element.move(
+            Position(x: element.position.x + 1, y: element.position.y),
+          );
+        }
+      } else {
+        // izquierda
+        for (final element in row) {
+          if (element.position.x > tile.position.x ||
+              element.position.x < emptyPosition.x) {
+            continue;
+          }
+
+          copy[element.value - 1] = element.move(
+            Position(x: element.position.x - 1, y: element.position.y),
+          );
+        }
+      }
+    } else {
+      // Arriba o abajo
+      final column = tiles.where(
+        (element) => element.position.x == emptyPosition.x,
+      );
+      // Arriba
+      if (tile.position.y > emptyPosition.y) {
+        for (final element in column) {
+          if (element.position.y > tile.position.y ||
+              element.position.y < emptyPosition.y) {
+            continue;
+          }
+
+          copy[element.value - 1] = element.move(
+            Position(x: element.position.x, y: element.position.y - 1),
+          );
+        }
+      } else {
+        // Abajo
+        for (final element in column) {
+          if (element.position.y < tile.position.y ||
+              element.position.y > emptyPosition.y) {
+            continue;
+          }
+
+          copy[element.value - 1] = element.move(
+            Position(x: element.position.x, y: element.position.y + 1),
+          );
+        }
+      }
+    }
+    return Puzzle._(tiles: copy, emptyPosition: tile.position);
+  }
+
   factory Puzzle.create(int crossAxisCount) {
     int value = 1;
     final tiles = <Tile>[]; // lista de tipo 'tiles' vacia
