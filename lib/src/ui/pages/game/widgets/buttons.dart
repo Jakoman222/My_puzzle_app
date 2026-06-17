@@ -16,11 +16,12 @@ class GameButtons extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           TextButton.icon(
-            onPressed: () {},
-            icon: Icon(Icons.replay_circle_filled_outlined),
+            onPressed:
+              controller.shuffle,
+            icon: const Icon(Icons.replay_circle_filled_outlined),
             label: Text(state.status == GameStatus.created ? 'START' : 'RESET'),
           ),
-        ],
+        ],   
       ),
     );
   }

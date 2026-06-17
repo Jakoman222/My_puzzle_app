@@ -113,7 +113,7 @@ class Puzzle extends Equatable {
   }
 
   Puzzle shuffle() {
-    tiles.shuffle(); // Randomly reorders the element of a list in place
+    // tiles.shuffle(); // Randomly reorders the element of a list in place
 
     final values = List.generate(
       tiles.length,
@@ -122,28 +122,77 @@ class Puzzle extends Equatable {
     values.add(0);
     values.shuffle();
 
-    int x = 1, y = 1;
-    late Position emptyPosition;
-    final copy = [...tiles];
-    final int crossAxisCount = math.sqrt(values.length).toInt();
-    for (int i = 0; i < values.length; i++) {
-      final value = values[i];
-      final position = Position(x: x, y: y);
-      if (value == 0) {
-        emptyPosition = position;
-      } else {
-        copy[value - 1] = copy[value - 1].move(position);
+    // Se debe validar la lista resultante para casos irresolubles
+    if (!_solvable(values)) {
+      return shuffle();
+    } else {
+      int x = 1, y = 1;
+      late Position emptyPosition;
+      final copy = [...tiles];
+      final int crossAxisCount = math.sqrt(values.length).toInt();
+      for (int i = 0; i < values.length; i++) {
+        final value = values[i];
+        final position = Position(x: x, y: y);
+        if (value == 0) {
+          emptyPosition = position;
+        } else {
+          copy[value - 1] = copy[value - 1].move(position);
+        }
+
+        if ((i + 1) % crossAxisCount == 0) {
+          y++;
+          x = 1;
+        } else {
+          x++;
+        }
       }
 
-      if ((i + 1) % crossAxisCount == 0) {
+      return Puzzle._(tiles: copy, emptyPosition: emptyPosition);
+    }
+  }
+
+  bool _solvable(List<int> values) {
+    final n = math.sqrt(values.length).toInt();
+    // numero de inversiones
+    int countInv = 0;
+    int y = 1;
+    int emptyPositionFila = 1;
+
+    for (int i = 0; i < values.length; i++) {
+      if (i > 0 && (i % n) == 0) {
         y++;
-        x = 1;
-      } else {
-        x++;
+      }
+
+      final currentElement = values[i];
+
+      if (currentElement == 1 || currentElement == 0) {
+        if (currentElement == 0) {
+          emptyPositionFila = y;
+        }
+        continue;
+      }
+
+      for (var j = i + 1; j < values.length; j++) {
+        final nextElement = values[j];
+
+        if (currentElement > nextElement && nextElement != 0) {
+          countInv++;
+        }
       }
     }
 
-    return Puzzle._(tiles: copy, emptyPosition: emptyPosition);
+    // print('Inversions $countInv');
+
+    if (n % 2 != 0) {
+      return countInv % 2 == 0;
+    } else {
+      final yFromBottom = n - emptyPositionFila + 1;
+      if (yFromBottom % 2 == 0) {
+        return countInv % 2 != 0;
+      } else {
+        return countInv % 2 == 0;
+      }
+    }
   }
 
   @override
