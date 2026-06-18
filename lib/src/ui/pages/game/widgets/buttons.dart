@@ -16,12 +16,36 @@ class GameButtons extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           TextButton.icon(
-            onPressed:
-              controller.shuffle,
+            onPressed: controller.shuffle,
             icon: const Icon(Icons.replay_circle_filled_outlined),
             label: Text(state.status == GameStatus.created ? 'START' : 'RESET'),
           ),
-        ],   
+          DropdownButton<int>(
+            items: [3, 4, 5, 6]
+                .map(
+                  (element) => DropdownMenuItem(
+                    value: element,
+                    child: Text('$element * $element'),
+                  ),
+                )
+                .toList(),
+            onChanged: (crossAxisCount) {
+              if (crossAxisCount != null &&
+                  crossAxisCount != state.crossAxisCount) {
+                controller.variableGrid(crossAxisCount);
+              }
+            },
+            value: state.crossAxisCount,
+          ),
+
+          // TextButton.icon(
+          //   onPressed: () {
+          //     ;
+          //   },
+          //   icon: const Icon(Icons.grid_3x3),
+          //   label: Text('${state.crossAxisCount} * ${state.crossAxisCount}'),
+          // ),
+        ],
       ),
     );
   }

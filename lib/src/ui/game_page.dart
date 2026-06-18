@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:puzzle_app/src/ui/pages/game/controller/game_controller.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/buttons.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/puzzle_interactor.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/timer_and_move_counter.dart';
+import 'package:puzzle_app/src/ui/utils/time_parser.dart';
 
 class GamePage extends StatelessWidget {
   const GamePage({super.key});
@@ -11,7 +14,15 @@ class GamePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => GameController(),
+      create: (_) {
+        final controller = GameController();
+        controller.onFinish.listen((_) {
+          Timer(const Duration(milliseconds: 200), () {
+            _winnerDialog(context, controller);
+          });
+        });
+        return controller;
+      },
       child: Scaffold(
         body: SafeArea(
           child: Column(
@@ -26,6 +37,27 @@ class GamePage extends StatelessWidget {
               GameButtons(),
             ],
           ),
+        ),
+      ),
+    );
+  }
+
+  void _winnerDialog(BuildContext context, GameController controller) {
+    showDialog(
+      context: context,
+      builder: (_) => AlertDialog(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('Moves: ${controller.state.moves}'),
+            Text('Time: ${parseTime(controller.time.value)}'),
+            Text('Well Done!'),
+            SizedBox(height: 20),
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text('ok'),
+            ),
+          ],
         ),
       ),
     );

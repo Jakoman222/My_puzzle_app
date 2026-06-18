@@ -13,8 +13,8 @@ class GameController extends ChangeNotifier {
     status: GameStatus.created,
   );
 
-  StreamController<void> _StreamController = StreamController.broadcast();
-  Stream<void> get onFinish => _StreamController.stream;
+  final StreamController<void> _streamController = StreamController.broadcast();
+  Stream<void> get onFinish => _streamController.stream;
   final ValueNotifier<int> time = ValueNotifier(0);
   Timer? _timer;
 
@@ -26,11 +26,19 @@ class GameController extends ChangeNotifier {
     final canMove = state.puzzle.canMove(tile.position);
 
     if (canMove) {
+      final newPuzzle = puzzle.move(tile);
+      final solved = newPuzzle.isSolved();
       _state = state.copyWith(
         puzzle: puzzle.move(tile), //*
         moves: state.moves + 1,
+        status: solved ? GameStatus.solved : state.status,
       );
       notifyListeners();
+
+      if (solved) {
+        _timer?.cancel();
+        _streamController.sink.add(null);
+      }
     }
   }
 
@@ -52,9 +60,23 @@ class GameController extends ChangeNotifier {
     });
   }
 
+  void variableGrid(int crossAxisCount) {
+    _timer?.cancel();
+    time.value = 0;
+    final newState = GameState(
+      crossAxisCount: crossAxisCount,
+      puzzle: Puzzle.create(crossAxisCount),
+      solved: false,
+      moves: 0,
+      status: GameStatus.created,
+    );
+    _state = newState;
+    notifyListeners();
+  }
+
   @override
   void dispose() {
-    _StreamController.close();
+    _streamController.close();
     _timer?.cancel();
     super.dispose();
   }

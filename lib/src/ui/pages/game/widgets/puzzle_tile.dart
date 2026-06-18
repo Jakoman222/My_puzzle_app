@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import '../../../../domain/models/tile.dart';
 
 class PuzzleTile extends StatelessWidget {
