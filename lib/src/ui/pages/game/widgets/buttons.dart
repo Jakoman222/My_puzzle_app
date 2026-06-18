@@ -13,12 +13,23 @@ class GameButtons extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.all(35),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          TextButton.icon(
+          ElevatedButton.icon(
             onPressed: controller.shuffle,
             icon: const Icon(Icons.replay_circle_filled_outlined),
-            label: Text(state.status == GameStatus.created ? 'START' : 'RESET'),
+            style: ButtonStyle(
+              backgroundColor: WidgetStateProperty.all(Colors.green.shade400),
+            ),
+            label: Text(
+              state.status == GameStatus.created ? 'START' : 'RESET',
+  
+            ),
+          ),
+          ElevatedButton.icon(
+            onPressed: () {},
+            icon: Icon(Icons.brightness_auto_sharp),
+            label: Text('Resolve'),
           ),
           DropdownButton<int>(
             items: [3, 4, 5, 6]

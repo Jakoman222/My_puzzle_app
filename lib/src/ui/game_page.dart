@@ -18,19 +18,25 @@ class GamePage extends StatelessWidget {
         final controller = GameController();
         controller.onFinish.listen((_) {
           Timer(const Duration(milliseconds: 200), () {
+            // movement animation time
             _winnerDialog(context, controller);
           });
         });
         return controller;
       },
       child: Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.green,
+          title: Text('Slide Puzzle', selectionColor: Colors.white60),
+          titleTextStyle: TextStyle(fontSize: 30),
+        ),
         body: SafeArea(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               TimerAndMoveCounter(),
               Padding(
-                padding: const EdgeInsets.all(20.0),
+                padding: const EdgeInsets.all(50.0),
                 child: AspectRatio(aspectRatio: 1, child: PuzzleInteractor()),
               ),
 
