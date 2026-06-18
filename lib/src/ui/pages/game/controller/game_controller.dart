@@ -14,7 +14,7 @@ class GameController extends ChangeNotifier {
   );
 
   StreamController<void> _StreamController = StreamController.broadcast();
-
+  Stream<void> get onFinish => _StreamController.stream;
   final ValueNotifier<int> time = ValueNotifier(0);
   Timer? _timer;
 

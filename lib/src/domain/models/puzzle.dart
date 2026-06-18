@@ -195,6 +195,20 @@ class Puzzle extends Equatable {
     }
   }
 
+  bool isSolved () {
+    final int crossAxisCount = math.sqrt(tiles.length + 1).toInt();
+    if (emptyPosition.x == crossAxisCount && emptyPosition.y == crossAxisCount){
+      for (final tile in tiles){
+        if(tile.position != tile.correctPosition){
+          return false;
+        }
+      }
+      return true;
+    }
+
+    return false;
+  }
+
   @override
   List<Object?> get props => [tiles, emptyPosition];
 }
