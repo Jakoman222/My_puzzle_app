@@ -23,8 +23,8 @@ class PuzzleTile extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          margin: EdgeInsets.all(1),
-          color: Colors.white,
+          margin: EdgeInsets.all(1.5),
+          color: Colors.blueGrey,
           width: size - 2.5,
           height: size - 2.5,
           alignment: Alignment.center,

@@ -22,28 +22,30 @@ class GameButtons extends StatelessWidget {
               child: IconButton(
                 onPressed: isResolving ? null : controller.togglePlayPause,
                 tooltip: isPlaying ? 'Pause' : 'Play',
-                icon: Icon(isPlaying ? Icons.pause : Icons.play_arrow),
+                icon: Icon(
+                  isPlaying ? Icons.pause : Icons.play_arrow,
+                  size: 50,
+                ),
               ),
             ),
             Expanded(
-              child: TextButton.icon(
+              child: IconButton(
                 onPressed: isResolving ? null : controller.shuffle,
-                icon: const Icon(Icons.grid_on),
-                label: const Text('New Game'),
+                icon: const Icon(Icons.shuffle, size: 50),
+                // label: const Text('New Game', textAlign: ,),
               ),
             ),
             Expanded(
-              child: TextButton.icon(
+              child: IconButton(
                 onPressed: isResolving ? null : controller.reset,
-                icon: const Icon(Icons.restart_alt),
-                label: const Text('Reset'),
+                icon: const Icon(Icons.restart_alt, size: 50),
               ),
             ),
             Expanded(
               child: DropdownButtonHideUnderline(
                 child: DropdownButton<int>(
                   alignment: Alignment.center,
-                  icon: const Icon(Icons.apps),
+                  icon: const Icon(Icons.arrow_circle_up_sharp),
                   items: [3, 4, 5, 6]
                       .map(
                         (element) => DropdownMenuItem(

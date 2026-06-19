@@ -27,14 +27,14 @@ class GamePage extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           backgroundColor: Colors.green,
-          title: Text('Slide Puzzle', selectionColor: Colors.white60),
-          titleTextStyle: TextStyle(fontSize: 30),
+          title: TimerAndMoveCounter(),
+          // Text('Slide Puzzle', selectionColor: Colors.white60),
+          // titleTextStyle: TextStyle(fontSize: 20),
         ),
         body: SafeArea(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TimerAndMoveCounter(),
               Padding(
                 padding: const EdgeInsets.all(50.0),
                 child: AspectRatio(aspectRatio: 1, child: PuzzleInteractor()),
