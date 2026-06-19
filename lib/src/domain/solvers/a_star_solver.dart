@@ -8,7 +8,7 @@ class AStarSolver {
 
   List<Puzzle> solve(Puzzle start, {int maxIterations = 100000}) {
     final gridSize = _gridSize(start);
-    if (gridSize != 3 && gridSize != 4) {
+    if (gridSize != 3) {
       return [];
     }
 

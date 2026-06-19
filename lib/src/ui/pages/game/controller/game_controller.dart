@@ -57,6 +57,15 @@ class GameController extends ChangeNotifier {
       _timer?.cancel();
       _state = state.copyWith(status: GameStatus.paused);
     } else {
+      if (state.status == GameStatus.created && state.puzzle.isSolved()) {
+        final newPuzzle = puzzle.shuffle();
+        _state = state.copyWith(
+          puzzle: newPuzzle,
+          initialPuzzle: newPuzzle,
+          moves: 0,
+          solved: false,
+        );
+      }
       _startTimer();
       _state = state.copyWith(status: GameStatus.playing);
     }
@@ -117,8 +126,6 @@ class GameController extends ChangeNotifier {
   Future<void> resolve() async {
     if (!canResolve) return;
 
-    _timer?.cancel();
-
     final solver = const AStarSolver();
     final path = solver.solve(puzzle);
 
@@ -136,6 +143,7 @@ class GameController extends ChangeNotifier {
     }
 
     _state = state.copyWith(status: GameStatus.solved, solved: true);
+    _timer?.cancel();
     notifyListeners();
     _streamController.sink.add(null);
   }

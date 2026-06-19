@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:puzzle_app/src/ui/pages/game/controller/game_controller.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/buttons.dart';
+import 'package:puzzle_app/src/ui/pages/game/widgets/goal_preview.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/puzzle_interactor.dart';
 import 'package:puzzle_app/src/ui/pages/game/widgets/timer_and_move_counter.dart';
 import 'package:puzzle_app/src/ui/utils/time_parser.dart';
@@ -25,9 +26,11 @@ class GamePage extends StatelessWidget {
         return controller;
       },
       child: Scaffold(
+        backgroundColor: const Color(0xFFF3F8F7),
         appBar: AppBar(
-          backgroundColor: Colors.green,
-          title: TimerAndMoveCounter(),
+          backgroundColor: const Color(0xFF0F766E),
+          foregroundColor: Colors.white,
+          title: const TimerAndMoveCounter(),
           // Text('Slide Puzzle', selectionColor: Colors.white60),
           // titleTextStyle: TextStyle(fontSize: 20),
         ),
@@ -35,11 +38,12 @@ class GamePage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              const GoalPreview(),
               Padding(
-                padding: const EdgeInsets.all(50.0),
+                padding: const EdgeInsets.fromLTRB(36, 24, 36, 24),
                 child: AspectRatio(aspectRatio: 1, child: PuzzleInteractor()),
               ),
-              ResolveButton(),
+              const ResolveButton(),
             ],
           ),
         ),

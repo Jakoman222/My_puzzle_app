@@ -9,8 +9,18 @@ class PuzzleInteractor extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      color: Colors.black12,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0xFF10202A),
+        borderRadius: BorderRadius.circular(14),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.18),
+            blurRadius: 18,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final controller = context.watch<GameController>();

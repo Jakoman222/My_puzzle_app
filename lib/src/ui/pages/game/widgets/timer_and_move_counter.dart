@@ -15,13 +15,31 @@ class TimerAndMoveCounter extends StatelessWidget {
         ValueListenableBuilder<int>(
           valueListenable: time,
           builder: (_, time, icon) {
-            return Row(children: [icon!, Text(parseTime(time))]);
+            return Row(
+              children: [
+                icon!,
+                const SizedBox(width: 6),
+                Text(
+                  parseTime(time),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            );
           },
-          child: Icon(Icons.timer),
+          child: const Icon(Icons.timer, color: Colors.white),
         ),
         Selector<GameController, int>(
           builder: (_, moves, _) {
-            return Text('Moves: $moves');
+            return Text(
+              'Moves: $moves',
+              style: const TextStyle(
+                color: Colors.white,
+                fontWeight: FontWeight.w700,
+              ),
+            );
           },
           selector: (_, controller) => controller.state.moves,
         ),
