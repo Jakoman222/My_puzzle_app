@@ -9,6 +9,7 @@ class GameController extends ChangeNotifier {
   GameState _state = GameState(
     crossAxisCount: 3,
     puzzle: Puzzle.create(3),
+    initialPuzzle: Puzzle.create(3),
     solved: false,
     moves: 0,
     status: GameStatus.created,
@@ -24,14 +25,17 @@ class GameController extends ChangeNotifier {
   Puzzle get puzzle => _state.puzzle; //*
 
   void onTileTapped(Tile tile) {
+    if (state.status != GameStatus.playing) return;
+
     final canMove = state.puzzle.canMove(tile.position);
 
     if (canMove) {
       final newPuzzle = puzzle.move(tile);
       final solved = newPuzzle.isSolved();
       _state = state.copyWith(
-        puzzle: puzzle.move(tile), //*
+        puzzle: newPuzzle, //*
         moves: state.moves + 1,
+        solved: solved,
         status: solved ? GameStatus.solved : state.status,
       );
       notifyListeners();
@@ -43,30 +47,58 @@ class GameController extends ChangeNotifier {
     }
   }
 
-  void shuffle() {
-    if (_timer != null) {
-      time.value = 0;
-      _timer!.cancel();
+  void togglePlayPause() {
+    if (state.status == GameStatus.solved ||
+        state.status == GameStatus.resolving) {
+      return;
     }
 
+    if (state.status == GameStatus.playing) {
+      _timer?.cancel();
+      _state = state.copyWith(status: GameStatus.paused);
+    } else {
+      _startTimer();
+      _state = state.copyWith(status: GameStatus.playing);
+    }
+
+    notifyListeners();
+  }
+
+  void shuffle() {
+    _timer?.cancel();
+    time.value = 0;
+    final newPuzzle = puzzle.shuffle();
+
     _state = state.copyWith(
-      puzzle: puzzle.shuffle(), //*
-      status: GameStatus.playing,
+      puzzle: newPuzzle, //*
+      initialPuzzle: newPuzzle,
+      status: GameStatus.created,
       moves: 0,
       solved: false, //
     );
     notifyListeners(); // to update the list
-    _timer = Timer.periodic(Duration(seconds: 1), (_) {
-      time.value++;
-    });
+  }
+
+  void reset() {
+    _timer?.cancel();
+    time.value = 0;
+    _state = state.copyWith(
+      puzzle: state.initialPuzzle,
+      status: GameStatus.created,
+      moves: 0,
+      solved: false,
+    );
+    notifyListeners();
   }
 
   void variableGrid(int crossAxisCount) {
     _timer?.cancel();
     time.value = 0;
+    final puzzle = Puzzle.create(crossAxisCount);
     final newState = GameState(
       crossAxisCount: crossAxisCount,
-      puzzle: Puzzle.create(crossAxisCount),
+      puzzle: puzzle,
+      initialPuzzle: puzzle,
       solved: false,
       moves: 0,
       status: GameStatus.created,
@@ -77,6 +109,7 @@ class GameController extends ChangeNotifier {
 
   bool get canResolve {
     return (state.crossAxisCount == 3) &&
+        !state.puzzle.isSolved() &&
         state.status != GameStatus.solved &&
         state.status != GameStatus.resolving;
   }
@@ -105,6 +138,13 @@ class GameController extends ChangeNotifier {
     _state = state.copyWith(status: GameStatus.solved, solved: true);
     notifyListeners();
     _streamController.sink.add(null);
+  }
+
+  void _startTimer() {
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
+      time.value++;
+    });
   }
 
   @override

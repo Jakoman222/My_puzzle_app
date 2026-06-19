@@ -39,11 +39,11 @@ class GamePage extends StatelessWidget {
                 padding: const EdgeInsets.all(50.0),
                 child: AspectRatio(aspectRatio: 1, child: PuzzleInteractor()),
               ),
-
-              GameButtons(),
+              ResolveButton(),
             ],
           ),
         ),
+        bottomNavigationBar: const GameButtons(),
       ),
     );
   }
