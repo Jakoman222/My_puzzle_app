@@ -9,6 +9,7 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  image_picker: ^1.1.2
 
   # Packages:
   equatable: ^2.0.8 # Permite comparar objetos por contenido.
@@ -24,3 +25,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/img/landscape1.jpg
+    - assets/img/landscape2.jpg
+    - assets/img/landscape3.jpg
+    - assets/img/landscape4.jpg

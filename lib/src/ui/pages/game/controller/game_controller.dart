@@ -3,9 +3,12 @@ import 'package:puzzle_app/src/domain/models/puzzle.dart';
 import 'package:puzzle_app/src/domain/models/tile.dart';
 import 'package:puzzle_app/src/domain/solvers/a_star_solver.dart';
 import 'package:puzzle_app/src/ui/pages/game/controller/game_state.dart';
+import 'package:puzzle_app/src/ui/pages/game/services/image_picker_service.dart';
 import 'dart:async';
 
 class GameController extends ChangeNotifier {
+  final ImagePickerService _imagePickerService = ImagePickerService();
+
   GameState _state = GameState(
     crossAxisCount: 3,
     puzzle: Puzzle.create(3),
@@ -13,6 +16,8 @@ class GameController extends ChangeNotifier {
     solved: false,
     moves: 0,
     status: GameStatus.created,
+    puzzleMode: PuzzleMode.numeric,
+    selectedImagePath: 'assets/img/landscape1.jpg',
   );
 
   final StreamController<void> _streamController = StreamController.broadcast();
@@ -100,6 +105,34 @@ class GameController extends ChangeNotifier {
     notifyListeners();
   }
 
+  void togglePuzzleMode() {
+    _state = state.copyWith(
+      puzzleMode: state.puzzleMode == PuzzleMode.numeric
+          ? PuzzleMode.image
+          : PuzzleMode.numeric,
+    );
+    notifyListeners();
+  }
+
+  void selectImagePath(String selectedImagePath) {
+    _state = state.copyWith(selectedImagePath: selectedImagePath);
+    notifyListeners();
+  }
+
+  Future<void> pickFromGallery() async {
+    final path = await _imagePickerService.pickFromGallery();
+    if (path != null) {
+      selectImagePath(path);
+    }
+  }
+
+  Future<void> pickFromCamera() async {
+    final path = await _imagePickerService.pickFromCamera();
+    if (path != null) {
+      selectImagePath(path);
+    }
+  }
+
   void variableGrid(int crossAxisCount) {
     _timer?.cancel();
     time.value = 0;
@@ -111,6 +144,8 @@ class GameController extends ChangeNotifier {
       solved: false,
       moves: 0,
       status: GameStatus.created,
+      puzzleMode: state.puzzleMode,
+      selectedImagePath: state.selectedImagePath,
     );
     _state = newState;
     notifyListeners();

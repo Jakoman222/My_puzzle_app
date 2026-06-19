@@ -35,6 +35,9 @@ class PuzzleInteractor extends StatelessWidget {
                     (e) => PuzzleTile(
                       tile: e,
                       size: tileSize,
+                      puzzleMode: state.puzzleMode,
+                      crossAxisCount: state.crossAxisCount,
+                      selectedImagePath: state.selectedImagePath,
                       onTap: () {
                         controller.onTileTapped(e);
                       },

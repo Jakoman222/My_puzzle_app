@@ -1,16 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:puzzle_app/src/ui/pages/game/controller/game_state.dart';
+import 'package:puzzle_app/src/ui/pages/game/widgets/image_source.dart';
 import '../../../../domain/models/tile.dart';
 
 class PuzzleTile extends StatelessWidget {
   final Tile tile;
   final double size;
   final VoidCallback onTap;
+  final PuzzleMode puzzleMode;
+  final int crossAxisCount;
+  final String selectedImagePath;
 
   const PuzzleTile({
     super.key,
     required this.tile,
     required this.size,
     required this.onTap,
+    required this.puzzleMode,
+    required this.crossAxisCount,
+    required this.selectedImagePath,
   });
 
   @override
@@ -41,14 +49,56 @@ class PuzzleTile extends StatelessWidget {
               ),
             ],
           ),
-          child: Text(
-            tile.value.toString(),
-            style: TextStyle(
-              color: _textColor(color),
-              fontSize: (size * 0.28).clamp(16, 30),
-              fontWeight: FontWeight.w800,
+          child: puzzleMode == PuzzleMode.numeric
+              ? Text(
+                  tile.value.toString(),
+                  style: TextStyle(
+                    color: _textColor(color),
+                    fontSize: (size * 0.28).clamp(16, 30),
+                    fontWeight: FontWeight.w800,
+                  ),
+                )
+              : _buildImageTile(size),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildImageTile(double tileSize) {
+    final boardSize = tileSize * crossAxisCount;
+    final sourceOffsetX = (tile.correctPosition.x - 1) * tileSize;
+    final sourceOffsetY = (tile.correctPosition.y - 1) * tileSize;
+    final imageWidget = selectedImagePath.startsWith('assets/')
+        ? Image.asset(
+            selectedImagePath,
+            fit: BoxFit.cover,
+            width: boardSize,
+            height: boardSize,
+          )
+        : buildImageFromLocalPath(
+            selectedImagePath,
+            fit: BoxFit.cover,
+            width: boardSize,
+            height: boardSize,
+          );
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: SizedBox(
+        width: tileSize,
+        height: tileSize,
+        child: Stack(
+          children: [
+            Positioned(
+              left: -sourceOffsetX,
+              top: -sourceOffsetY,
+              child: SizedBox(
+                width: boardSize,
+                height: boardSize,
+                child: imageWidget,
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );
