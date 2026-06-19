@@ -21,15 +21,12 @@ class GameButtons extends StatelessWidget {
             style: ButtonStyle(
               backgroundColor: WidgetStateProperty.all(Colors.green.shade400),
             ),
-            label: Text(
-              state.status == GameStatus.created ? 'START' : 'RESET',
-  
-            ),
+            label: Text(state.status == GameStatus.created ? 'START' : 'RESET'),
           ),
           ElevatedButton.icon(
-            onPressed: () {},
-            icon: Icon(Icons.brightness_auto_sharp),
-            label: Text('Resolve'),
+            onPressed: controller.canResolve ? controller.resolve : null,
+            icon: const Icon(Icons.brightness_auto_sharp),
+            label: const Text('Resolve'),
           ),
           DropdownButton<int>(
             items: [3, 4, 5, 6]
@@ -48,14 +45,6 @@ class GameButtons extends StatelessWidget {
             },
             value: state.crossAxisCount,
           ),
-
-          // TextButton.icon(
-          //   onPressed: () {
-          //     ;
-          //   },
-          //   icon: const Icon(Icons.grid_3x3),
-          //   label: Text('${state.crossAxisCount} * ${state.crossAxisCount}'),
-          // ),
         ],
       ),
     );

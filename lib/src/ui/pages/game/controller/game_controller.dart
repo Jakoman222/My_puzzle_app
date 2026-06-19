@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:puzzle_app/src/domain/models/puzzle.dart';
 import 'package:puzzle_app/src/domain/models/tile.dart';
+import 'package:puzzle_app/src/domain/solvers/a_star_solver.dart';
 import 'package:puzzle_app/src/ui/pages/game/controller/game_state.dart';
 import 'dart:async';
 
@@ -72,6 +73,38 @@ class GameController extends ChangeNotifier {
     );
     _state = newState;
     notifyListeners();
+  }
+
+  bool get canResolve {
+    return (state.crossAxisCount == 3) &&
+        state.status != GameStatus.solved &&
+        state.status != GameStatus.resolving;
+  }
+
+  Future<void> resolve() async {
+    if (!canResolve) return;
+
+    _timer?.cancel();
+
+    final solver = const AStarSolver();
+    final path = solver.solve(puzzle);
+
+    if (path.length < 2) {
+      return;
+    }
+
+    _state = state.copyWith(status: GameStatus.resolving);
+    notifyListeners();
+
+    for (final next in path.skip(1)) {
+      await Future.delayed(const Duration(milliseconds: 250));
+      _state = state.copyWith(puzzle: next, moves: state.moves + 1);
+      notifyListeners();
+    }
+
+    _state = state.copyWith(status: GameStatus.solved, solved: true);
+    notifyListeners();
+    _streamController.sink.add(null);
   }
 
   @override

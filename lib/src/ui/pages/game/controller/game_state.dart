@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:puzzle_app/src/domain/models/puzzle.dart';
 
-enum GameStatus { created, playing, solved }
+enum GameStatus { created, playing, resolving, solved }
 
 class GameState extends Equatable {
   final int crossAxisCount; // dimensiones de la grilla
